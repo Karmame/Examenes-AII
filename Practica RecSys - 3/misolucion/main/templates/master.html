@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>PRÁCTICA RECSYS - MOVIE DATASET</title>
+    <link rel="stylesheet" href="{% static 'css/uikit.min.css' %}" />
+    <script src="{% static 'js/jquery.min.js' %}"></script>
+    <script src="{% static 'js/uikit.min.js' %}"></script>
+  </head>
+  <body>
+
+    <h1>PRÁCTICA RECSYS - MOVIE DATASET</h1>
+    <nav class="uk-navbar-container" uk-navbar>
+      <div class="uk-navbar-left">
+        <ul class="uk-navbar-nav">
+          <li class="uk-active"><a href="#">Inicio</a>
+            <div class="uk-navbar-dropdown">
+              <ul class="uk-nav uk-navbar-dropdown-nav">
+                <li><a href="/populate/">Cargar Base de Datos</a></li>
+                <li><a href="/loadRS/">Cargar RecSys</a></li>
+                <li><a href="/index.html/">Sobre</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="#">Consultas y Recomendaciones</a>
+            <div class="uk-navbar-dropdown">
+              <ul class="uk-nav uk-navbar-dropdown-nav">
+                <li><a href="/peliculas_genero/">Películas por géneros</a></li>
+                <li><a href="/peliculas_mas_puntuadas/">Películas más puntuadas</a></li>
+                <li><a href="/recomendar_usuarios/">Recomendar usuarios</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <hr>
+
+    <h1>{% block titulo %}{% endblock %}</h1>
+
+    {% block contenido %}{% endblock %}
+  </body>
+</html>

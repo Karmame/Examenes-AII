@@ -1,0 +1,22 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Películas más puntuadas {% endblock %}
+
+{% block contenido %}
+  {% if resultados %}
+    {% for pelicula, similares in resultados %}
+      <h3>{{ forloop.counter }}. {{ pelicula.titulo }} | Número de puntuaciones: {{ pelicula.num_rating }}</h3>
+      <h4>Películas más parecidas:</h4>
+      <dl class="uk-description-list-line">
+        {% for sim_pelicula, similitud in similares %}
+          <dd><strong>Título:</strong> {{ sim_pelicula.titulo }} | <strong>Coeficiente de similaridad:</strong> {{ similitud|floatformat:"2" }}</dd>
+        {% empty %}
+          <dd>No se encontraron películas similares.</dd>
+        {% endfor %}
+      </dl>
+      <hr>
+    {% endfor %}
+  {% else %}
+    <p>No hay películas puntuadas en la base de datos. Cargue primero la base de datos y el RecSys.</p>
+  {% endif %}
+{% endblock %}

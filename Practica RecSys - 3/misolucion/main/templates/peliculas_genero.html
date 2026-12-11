@@ -1,0 +1,36 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Películas por géneros {% endblock %}
+
+{% block contenido %}
+  <form id="formulario" method="post" action="">{% csrf_token %}
+    <fieldset>
+      <legend>Búsqueda de Películas por Género</legend>
+      {{ formulario }}
+      <br><br>
+      <input type="submit" value="Realizar Búsqueda" />
+    </fieldset>
+  </form>
+
+  <hr>
+
+  {% if peliculas is not None %}
+    <h3>Total de películas del género "{{ genero.nombre }}": {{ peliculas|length }}</h3>
+    {% regroup peliculas by director as grouped %}
+    {% for group in grouped %}
+      <h4>Director: {% if group.grouper %}{{ group.grouper }}{% else %}Sin director{% endif %} ({{ group.list|length }} películas)</h4>
+      <dl class="uk-description-list-line">
+        {% for pelicula in group.list %}
+          <dt><strong>{{ pelicula.titulo }}</strong></dt>
+          <dd>
+            <strong>idIMDB:</strong> {{ pelicula.idIMDB }}
+            | <strong>Géneros:</strong>
+            {% for g in pelicula.generos.all %}{{ g.nombre }}{% if not forloop.last %}, {% endif %}{% endfor %}
+          </dd>
+        {% endfor %}
+      </dl>
+    {% empty %}
+      <p>No se encontraron películas para ese género.</p>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

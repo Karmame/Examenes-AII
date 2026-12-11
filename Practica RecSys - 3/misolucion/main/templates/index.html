@@ -1,0 +1,17 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Práctica Sistemas de Recomendación - Grupo 3 {% endblock %}
+
+{% block contenido %}
+  <h3>SISTEMAS DE RECOMENDACIÓN - MOVIE DATASET</h3>
+  <hr>
+  <p>
+    Página web en Django para consultar y recomendar películas y usuarios mediante filtrado colaborativo:<br>
+    a) <strong>Cargar Base de Datos:</strong> formulario de confirmación para borrar y poblar la BD desde el Movie Dataset.<br>
+    b) <strong>Cargar RecSys:</strong> carga en disco (<code>dataRS.dat</code>) las matrices necesarias para el sistema de recomendación.<br>
+    c) <strong>Películas por géneros:</strong> muestra las películas de un género agrupadas por director.<br>
+    d) <strong>Películas más puntuadas:</strong> muestra las 2 películas con mayor número de puntuaciones y las películas más similares a cada una.<br>
+    e) <strong>Recomendar usuarios:</strong> recomienda 2 usuarios que no hayan puntuado una película concreta mediante filtrado colaborativo basado en usuarios.
+  </p>
+  <hr>
+{% endblock %}
