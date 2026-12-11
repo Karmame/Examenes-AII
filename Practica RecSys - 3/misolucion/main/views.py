@@ -6,7 +6,7 @@ from django.db.models import Count
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from main.forms import GeneroBusquedaForm, PeliculaBusquedaForm
-from main.models import Genero, Pelicula, Puntuacion
+from main.models import Pelicula, Puntuacion
 from main.populateDB import populate
 from main.recommendations import getRecommendations, topMatches, transformPrefs
 
@@ -63,10 +63,9 @@ def peliculas_por_genero(request):
     if request.method == 'POST':
         formulario = GeneroBusquedaForm(request.POST)
         if formulario.is_valid():
-            id_genero = int(formulario.cleaned_data['genero'])
-            genero_seleccionado = Genero.objects.filter(pk=id_genero).first()
+            genero_seleccionado = formulario.cleaned_data['genero']
             peliculas = (
-                Pelicula.objects.filter(generos__id=id_genero)
+                Pelicula.objects.filter(generos=genero_seleccionado)
                 .prefetch_related('generos')
                 .order_by('director', 'titulo')
             )
