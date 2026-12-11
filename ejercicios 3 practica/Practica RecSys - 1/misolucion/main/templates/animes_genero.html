@@ -1,0 +1,37 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Animes por género {% endblock %}
+
+{% block contenido %}
+  <form id="formulario" method="post" action="">{% csrf_token %}
+    <fieldset>
+      <legend>Búsqueda de Animes por Género</legend>
+      {{ formulario }}
+      <br><br>
+      <input type="submit" value="Realizar Búsqueda" />
+    </fieldset>
+  </form>
+
+  <hr>
+
+  {% if animes is not None %}
+    <h3>Total de animes del género "{{ genero.nombre }}": {{ animes|length }}</h3>
+    {% regroup animes by formato as grouped %}
+    {% for group in grouped %}
+      <h4>Formato de emisión: {{ group.grouper }} ({{ group.list|length }} animes)</h4>
+      <dl class="uk-description-list-line">
+        {% for anime in group.list %}
+          <dt><strong>{{ anime.titulo }}</strong></dt>
+          <dd>
+            <strong>Géneros:</strong>
+            {% for g in anime.generos.all %}{{ g.nombre }}{% if not forloop.last %}, {% endif %}{% endfor %}
+            | <strong>Formato de emisión:</strong> {{ anime.formato }}
+            | <strong>Número de episodios:</strong> {{ anime.episodios }}
+          </dd>
+        {% endfor %}
+      </dl>
+    {% empty %}
+      <p>No se encontraron animes para ese género.</p>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

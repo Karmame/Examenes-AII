@@ -1,0 +1,14 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Confirmación de Carga de Base de Datos {% endblock %}
+
+{% block contenido %}
+  <form id="formulario" method="post" action="">{% csrf_token %}
+    <fieldset>
+      <legend>Cargar Base de Datos</legend>
+      <p>¿Está seguro de que desea borrar la base de datos actual y volverla a cargar desde los ficheros del Anime Dataset?</p>
+      <input type="submit" name="Aceptar" value="Aceptar" />
+      <input type="submit" name="Cancelar" value="Cancelar" />
+    </fieldset>
+  </form>
+{% endblock %}

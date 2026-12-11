@@ -1,0 +1,22 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Mejores Animes {% endblock %}
+
+{% block contenido %}
+  {% if resultados %}
+    {% for anime, similares in resultados %}
+      <h3>{{ forloop.counter }}. {{ anime.titulo }} | Puntuación media: {{ anime.avg_rating|floatformat:"2" }}/10</h3>
+      <h4>Animes más parecidos:</h4>
+      <dl class="uk-description-list-line">
+        {% for sim_anime, similitud in similares %}
+          <dd><strong>Título:</strong> {{ sim_anime.titulo }} | <strong>Similitud:</strong> {{ similitud|floatformat:"2" }}</dd>
+        {% empty %}
+          <dd>No se encontraron animes similares.</dd>
+        {% endfor %}
+      </dl>
+      <hr>
+    {% endfor %}
+  {% else %}
+    <p>No hay animes puntuados en la base de datos. Cargue primero la base de datos y el RecSys.</p>
+  {% endif %}
+{% endblock %}

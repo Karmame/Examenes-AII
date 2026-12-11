@@ -1,0 +1,15 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Fin de carga de la Base de Datos {% endblock %}
+
+{% block contenido %}
+  <h3>Se han almacenado los siguientes registros en cada tabla:</h3>
+  <dl class="uk-description-list-line">
+    <dt>Géneros</dt>
+    <dd>{{ conteos.generos }} registros</dd>
+    <dt>Animes</dt>
+    <dd>{{ conteos.animes }} registros</dd>
+    <dt>Puntuaciones</dt>
+    <dd>{{ conteos.puntuaciones }} registros</dd>
+  </dl>
+{% endblock %}

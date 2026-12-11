@@ -1,0 +1,17 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Práctica Sistemas de Recomendación - Grupo 1 {% endblock %}
+
+{% block contenido %}
+  <h3>SISTEMAS DE RECOMENDACIÓN - ANIME DATASET</h3>
+  <hr>
+  <p>
+    Página web en Django para consultar y recomendar animes mediante filtrado colaborativo:<br>
+    a) <strong>Cargar Base de Datos:</strong> formulario de confirmación para borrar y poblar la BD desde el Anime Dataset.<br>
+    b) <strong>Cargar RecSys:</strong> carga en disco (<code>dataRS.dat</code>) las matrices necesarias para el sistema de recomendación.<br>
+    c) <strong>Animes por género:</strong> muestra los animes de un género agrupados por formato de emisión.<br>
+    d) <strong>Mejores animes:</strong> muestra los 3 animes con mayor puntuación media y los 2 animes más similares a cada uno.<br>
+    e) <strong>Recomendar animes:</strong> recomienda 2 animes no puntuados de un formato de emisión concreto a un usuario mediante filtrado colaborativo basado en usuarios.
+  </p>
+  <hr>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'master.html' %}
+
+{% block titulo %} Recomendación de animes para un usuario {% endblock %}
+
+{% block contenido %}
+  <form id="formulario" method="post" action="">{% csrf_token %}
+    <fieldset>
+      <legend>Búsqueda de Usuario y Formato de Emisión</legend>
+      {{ formulario }}
+      <br><br>
+      <input type="submit" value="Realizar Búsqueda" />
+    </fieldset>
+  </form>
+
+  <hr>
+
+  {% if error %}
+    <h3>{{ error }}</h3>
+  {% elif items is not None %}
+    <h4>Animes recomendados para el usuario {{ id_usuario }} (formato: {{ formato }}):</h4>
+    <dl class="uk-description-list-line">
+      {% for anime, puntuacion in items %}
+        <dd>
+          <strong>Título:</strong> {{ anime.titulo }}
+          | <strong>Formato de emisión:</strong> {{ anime.formato }}
+          | <strong>Puntuación propuesta:</strong> {{ puntuacion|floatformat:"2" }}
+        </dd>
+      {% empty %}
+        <dd>No hay animes recomendados disponibles para el usuario {{ id_usuario }} con formato {{ formato }}.</dd>
+      {% endfor %}
+    </dl>
+  {% endif %}
+{% endblock %}
